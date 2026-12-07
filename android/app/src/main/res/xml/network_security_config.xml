@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Đồ án chạy server nội bộ qua http (10.0.2.2 / IP LAN) nên cho phép cleartext -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
