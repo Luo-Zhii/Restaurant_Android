@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phở Cổ Truyền</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Phở Cổ Truyền <span>· Màn hình bếp</span></div>
+        <div class="topbar-right">
+            <span id="connection" class="connection">Đang tải…</span>
+            <span id="clock" class="clock"></span>
+            <a class="btn ghost" href="qr.html">Mã QR các bàn</a>
+        </div>
+    </header>
+
+    <main class="board">
+        <section class="column">
+            <h2 class="column-title pending">Đơn mới <span id="count-pending" class="count">0</span></h2>
+            <div id="list-pending" class="cards"></div>
+        </section>
+        <section class="column">
+            <h2 class="column-title cooking">Đơn đang nấu <span id="count-cooking" class="count">0</span></h2>
+            <div id="list-cooking" class="cards"></div>
+        </section>
+        <section class="column">
+            <h2 class="column-title finished">Đơn hoàn thành <span id="count-cooking" class="count">0</span></h2>
+            <div id="list-finished" class="cards"></div>
+        </section>
+    </main>
+
+    <div id="pin-dialog" class="overlay hidden">
+        <form id="pin-form" class="dialog">
+            <h2>Nhập mã PIN nhân viên</h2>
+            <p id="pin-message" class="dialog-message"></p>
+            <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã PIN" required>
+            <button type="submit" class="btn primary">Vào màn hình bếp</button>
+        </form>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="kitchen.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phở Cổ Truyền</string>
+
+    <!-- Màn quét QR -->
+    <string name="welcome_subtitle">Quét mã QR dán trên bàn để xem thực đơn và gọi món ngay tại chỗ</string>
+    <string name="scan_qr">Quét mã QR tại bàn</string>
+    <string name="enter_code">Nhập mã bàn</string>
+    <string name="staff_mode">Dành cho nhân viên</string>
+    
+    <!-- Tab của khách -->
+    <string name="tab_menu">Thực đơn</string>
+    <string name="tab_cart">Giỏ hàng</string>
+    <string name="tab_orders">Đơn của tôi</string>
+    <string name="search_hint">Tìm món, gõ không dấu cũng được</string>
+    <string name="add">Thêm</string>
+    <string name="cart_empty">Giỏ hàng đang trống</string>
+    <string name="browse_menu">Xem thực đơn</string>
+    <string name="note_hint">Ghi chú cho bếp (ví dụ: ít cay, không hành)</string>
+    <string name="total">Tổng cộng</string>
+    <string name="send_order">Gửi đơn tới bếp</string>
+    <string name="change_table">Đổi bàn / quét lại mã QR</string>
+
+    <!-- Chi tiết đơn -->
+    <string name="order_items">Các món</string>
+    <string name="edit_hint">Bạn có thể đổi số lượng, bỏ bớt món hoặc hủy đơn cho tới khi bếp nhận đơn. Muốn gọi thêm món, hãy đặt đơn mới.</string>
+    <string name="save_changes">Lưu thay đổi</string>
+    <string name="cancel_order">Hủy đơn</string>
+    <string name="decrease">Bớt 1</string>
+    <string name="increase">Thêm 1</string>
+
+    <!-- Quản lý -->
+    <string name="tab_foods">Món ăn</string>
+    <string name="tab_categories">Danh mục</string>
+    <string name="tab_stats">Thống kê</string>
+    <string name="search_food_hint">Tìm món theo tên</string>
+    <string name="add_food">Thêm món</string>
+    <string name="add_category">Thêm danh mục</string>
+    <string name="delete">Xóa</string>
+    <string name="logout_staff">Thoát chế độ nhân viên</string>
+    <string name="food_name">Tên món</string>
+    <string name="food_category">Danh mục</string>
+    <string name="food_price">Giá</string>
+    <string name="food_description">Mô tả</string>
+    <string name="food_image_url">Link ảnh (không bắt buộc)</string>
+    <string name="food_image_help">Link ảnh trên mạng, hoặc /images/ten-anh.jpg nếu ảnh nằm trong thư mục server/public/images</string>
+    <string name="food_available">Đang bán (tắt khi hết món)</string>
+    <string name="save_food">Lưu món</string>
+    <string name="range_today">Hôm nay</string>
+    <string name="range_7">7 ngày</string>
+    <string name="range_30">30 ngày</string>
+    <string name="top_foods">Món bán chạy</string>
+</resources>

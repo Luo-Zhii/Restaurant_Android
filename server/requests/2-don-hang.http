@@ -1,0 +1,62 @@
+# Chạy lần lượt từ trên xuống. Các yêu cầu sau dùng id của đơn vừa tạo ở yêu cầu 1.
+@host = http://localhost:3000
+@pin = 1234
+@device = may-thu-1
+
+### 1. Khách ở Bàn 5 đặt đơn
+# @name createOrder
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{ "tableToken": "K8SY3Y", "deviceId": "{{device}}", "note": "Ít cay", "items": [ { "foodId": 1, "quantity": 2 }, { "foodId": 14, "quantity": 1 } ] }
+
+### 2. Đơn của tôi (theo mã điện thoại)
+GET {{host}}/api/orders?deviceId={{device}}
+
+### 3. Khách sửa đơn: Phở thành 3 phần, bỏ cà phê
+PUT {{host}}/api/orders/{{createOrder.response.body.id}}
+Content-Type: application/json
+
+{ "deviceId": "{{device}}", "note": "Không hành", "items": [ { "foodId": 1, "quantity": 3 } ] }
+
+### 4. Máy khác sửa đơn -> 403
+PUT {{host}}/api/orders/{{createOrder.response.body.id}}
+Content-Type: application/json
+
+{ "deviceId": "may-khac", "items": [ { "foodId": 1, "quantity": 1 } ] }
+
+### 5. Bếp xem danh sách đơn
+GET {{host}}/api/kitchen/orders
+x-staff-pin: {{pin}}
+
+### 6. Bếp nhận nấu
+PATCH {{host}}/api/kitchen/orders/{{createOrder.response.body.id}}/status
+Content-Type: application/json
+x-staff-pin: {{pin}}
+
+{ "status": "COOKING" }
+
+### 7. Khách hủy lúc này -> 409 vì bếp đã nhận
+PATCH {{host}}/api/orders/{{createOrder.response.body.id}}/cancel
+Content-Type: application/json
+
+{ "deviceId": "{{device}}" }
+
+### 8. Bếp báo nấu xong
+PATCH {{host}}/api/kitchen/orders/{{createOrder.response.body.id}}/status
+Content-Type: application/json
+x-staff-pin: {{pin}}
+
+{ "status": "DONE" }
+
+### 9. Thống kê hôm nay
+GET {{host}}/api/stats/summary?days=1
+x-staff-pin: {{pin}}
+
+### 10. Doanh thu 7 ngày gần nhất
+GET {{host}}/api/stats/revenue?days=7
+x-staff-pin: {{pin}}
+
+### 11. 5 món bán chạy trong 30 ngày
+GET {{host}}/api/stats/top-foods?days=30&limit=5
+x-staff-pin: {{pin}}

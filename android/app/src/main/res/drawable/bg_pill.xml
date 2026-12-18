@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền bo tròn cho nhãn trạng thái, màu được đổi trong code (OrderStatus.applyTo) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/status_cancelled" />
+    <corners android:radius="999dp" />
+</shape>

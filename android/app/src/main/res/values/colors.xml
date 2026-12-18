@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resource>
+    <color name="brand">#D9480F</color>
+    <color name="brand_dark">#A33A0B</color>
+    <color name="brand_container">#FFE8DC</color>
+    <color name="on_brand_container">#5C1A00</color>
+
+    <color name="background">#FBF8F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#2B2420</color>
+    <color name="text_secondary">#7A6F66</color>
+    <color name="divider">#E4DDD4</color>
+    <color name="placeholder_bg">#FFEDE3</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Màu trạng thái đơn (quy ước giống web nhà bếp để đồng bộ) -->
+    <color name="status_pending">#F08C00</color>
+    <color name="status_cooking">#1971C2</color>
+    <color name="status_done">#2F9E44</color>
+    <color name="status_cancelled">#868E96</color>
+    <color name="status_rejected">#C92A2A</color>
+</resource>

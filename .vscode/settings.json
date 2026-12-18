@@ -1,0 +1,12 @@
+{
+  // VS Code không hiểu đầy đủ project Android, nên để extension Java ở chế độ nhẹ:
+  // vẫn tô màu, gợi ý cú pháp, báo lỗi cú pháp, nhưng không báo lỗi sai về thư viện Android.
+  // Lỗi thật sẽ hiện khi chạy tác vụ "Android: cài app lên điện thoại".
+  "java.server.launchMode": "LightWeight",
+  "java.import.gradle.enabled": false,
+  "files.exclude": {
+    "**/build": true,
+    "**/.gradle": true,
+    "**/node_modules": true
+  }
+}

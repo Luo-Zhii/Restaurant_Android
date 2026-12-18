@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d9480f">
+    <title>Gọi món - Phở Cổ Truyền</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="order.css">
+</head>
+<body>
+    <header class="bar">
+        <div>
+            <div class="brand">Phở Cổ Truyền</div>
+            <div id="table-name" class="table-name"></div>
+        </div>
+        <a id="app-link" class="app-link hidden" href="/download/pho-co-truyen.apk">Tải app Android</a>
+    </header>
+
+    <!-- Hiện khi chưa quét QR, mã sai hoặc đã quá 4 tiếng -->
+    <section id="no-table" class="message hidden">
+        <h2>Chưa biết bạn ngồi bàn nào</h2>
+        <p id="no-table-text">Hãy dùng camera điện thoại quét mã QR dán trên bàn để gọi món.</p>
+    </section>
+
+    <main id="app" class="hidden">
+        <!--- Tab Thực đơn -->
+        <section id="tab-menu">
+            <input id="search" class="search" type="search" placeholder="Tìm món, gõ không dấu cũng được" autocomplete="off">
+            <div id="chips" class="chips"></div>
+            <div id="food-list" class="list"></div>
+        </section>
+
+        <!-- Tab Giỏ hàng -->
+        <section id="tab-cart" class="hidden">
+            <div id="cart-list" class="list"></div>
+            <p id="cart-empty" class="empty">Giỏ hàng đang trống. Chọn món ở tab Thực đơn nhé.</p>
+            <div id="checkout" class="checkout">
+                <textarea id="note" rows="2" placeholder="Ghi chú cho bếp (ví dụ: ít cay, không hành)"></textarea>
+                <div class="total-row"><span>Tổng cộng</span><b id="cart-total">0đ</b></div>
+                <button id="send-order" class="btn primary" type="button">Gửi đơn tới bếp</button>
+            </div>
+        </section>
+
+        <!-- Tab Đơn của tôi -->
+        <section id="tab-orders" class="hidden">
+            <div id="order-list" class="list"></div>
+        </section>
+    </main>
+
+    <nav id="tabs" class="tabs hidden">
+        <button type="button" data-tab="menu" class="active">Thực đơn</button>
+        <button type="button" data-tab="cart">Giỏ hàng <span id="cart-count" class="count hidden">0</span></button>
+        <button type="button" data-tab="orders">Đơn của tôi</button>
+    </nav>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="order.js"></script>
+</body>
+</html>

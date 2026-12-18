@@ -1,6 +1,0 @@
-sdk.dir=/duong/dan/Android/Sdk
-# Firebase (tuỳ chọn): Firebase console → Project settings → Your apps (Android, package vn.bepam.app)
-FIREBASE_API_KEY=AIza...
-FIREBASE_APP_ID=1:1234567890:android:abcdef
-FIREBASE_PROJECT_ID=bep-am-demo
-FIREBASE_STORAGE_BUCKET=bep-am-demo.firebasestorage.app

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15: tắt chế độ vẽ tràn viền để thanh tiêu đề không bị thanh trạng thái che -->
+    <style name="Theme.FoodOrder" parent="Base.Theme.FoodOrder">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

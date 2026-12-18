@@ -1,0 +1,187 @@
+:root {
+    --bg: #f4f1ec;
+    --surface: #ffffff;
+    --text: #2b2420;
+    --muted: #7a6f66;
+    --border: #e4ddd4;
+    --primary: #d9480f;
+    --primary-dark: #b33a0b;
+    --amber: #f08c00;
+    --blue: #1971c2;
+    --green: #2f9e44;
+    --red: #c92a2a;
+    --gray: #868e96;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Thanh trên cùng */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+.brand { font-size: 22px; font-weight: 700; color: var(--primary); }
+.brand span { color: var(--muted); font-weight: 500; font-size: 18px; }
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+.clock { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; }
+.connection { font-size: 14px; color: var(--muted); }
+.connection.ok { color: var(--green); }
+.connection.error { color: var(--red); font-weight: 600; }
+
+/* Nút */
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover { background: var(--primary-dark); }
+.btn.success { background: var(--green); color: #fff; }
+.btn.danger { background: #fff; color: var(--red); border: 1px solid var(--red); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+
+/* Bảng đơn 3 cột */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 24px;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .board { grid-template-columns: 1fr; }
+}
+.column-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--gray);
+}
+.column-title.pending { border-color: var(--amber); }
+.column-title.cooking { border-color: var(--blue); }
+.column-title.finished { border-color: var(--green); }
+.count {
+    background: var(--text);
+    color: #fff;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 14px;
+}
+.hint { color: var(--muted); font-size: 13px; font-weight: 400; }
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.empty { color: var(--muted); text-align: center; padding: 24px 0; }
+
+/* Thẻ đơn */
+.card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 6px solid var(--gray);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.card.pending { border-left-color: var(--amber); }
+.card.cooking { border-left-color: var(--blue); }
+.card.done { border-left-color: var(--green); opacity: 0.85; }
+.card.rejected, .card.cancelled { border-left-color: var(--red); opacity: 0.7; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; }
+.table-name { font-size: 20px; font-weight: 700; }
+.meta { color: var(--muted); font-size: 14px; }
+.items { list-style: none; padding: 0; margin: 10px 0; font-size: 17px; line-height: 1.6; }
+.note {
+    background: #fff4e6;
+    color: #a35200;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 8px 0;
+    font-weight: 600;
+}
+.kitchen-note { color: var(--red); margin: 6px 0; font-size: 14px; }
+.actions { display: flex; gap: 8px; margin-top: 10px; }
+.badge { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+.badge.done { background: #ebfbee; color: var(--green); }
+.badge.rejected, .badge.cancelled { background: #fff5f5; color: var(--red); }
+
+/* Hộp nhập PIN */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+.hidden { display: none; }
+.dialog {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 24px;
+    width: min(360px, 90vw);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.dialog h2 { margin: 0; font-size: 20px; }
+.dialog-message { margin: 0; color: var(--red); min-height: 1em; }
+input {
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Trang in mã QR */
+.qr-toolbar { padding: 16px 24px 0; }
+.inline-form { display: flex; gap: 8px; max-width: 480px; }
+.inline-form input { flex: 1; }
+.error-text { color: var(--red); font-weight: 600; }
+.qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 16px 24px 24px;
+}
+.qr-card {
+    background: var(--surface);
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    break-inside: avoid;
+}
+.qr-card h3 { margin: 0 0 8px; font-size: 24px; color: var(--primary); }
+.qr-card img { width: 100%; max-width: 200px; image-rendering: pixelated; }
+.qr-caption { margin: 8px 0 4px; font-size: 14px; }
+.qr-code { margin: 0 0 4px; color: var(--muted); letter-spacing: 1px; }
+.qr-url { margin: 0 0 10px; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+
+@media print {
+    body { background: #fff; }
+    .no-print { display: none !important; }
+    .qr-grid { grid-template-columns: repeat(3, 1fr); padding: 0; }
+}

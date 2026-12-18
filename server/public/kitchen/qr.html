@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mã QR các bàn - Phở Cổ Truyền</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="brand">Phở Cổ Truyền <span>· Mã QR các bàn</span></div>
+        <div class="topbar-right">
+            <a class="btn ghost" href="./">← Màn hình bếp</a>
+            <button id="print-button" class="btn primary" type="button">In tất cả</button>
+        </div>
+    </header>
+
+    <section class="qr-toolbar no-print">
+        <form id="add-form" class="inline-form">
+            <input id="table-name" placeholder="Tên bàn mới" required>
+            <button type="submit" class="btn primary">Thêm bàn</button>
+        </form>
+        <p class="hint"></p>
+        <p id="qr-error" class="error-text"></p>
+    </section>
+
+    <main id="qr-grid" class="qr-grid"></main>
+
+    <div id="pin-dialog" class="overlay hidden">
+        <form id="pin-form" class="dialog">
+            <h2>Nhập mã PIN nhân viên</h2>
+            <p id="pin-message" class="dialog-message"></p>
+            <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã PIN" required>
+            <button type="submit" class="btn primary">Tiếp tục</button>
+        </form>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="qr.js"></script>
+</body>
+</html>
