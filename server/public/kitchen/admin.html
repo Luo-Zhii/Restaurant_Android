@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản lý - Phở Cổ Truyền</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Phở Cổ Truyền <span>· Quản lý cửa hàng</span></div>
+        <div class="topbar-right">
+            <a class="btn ghost" href="./">← Màn hình bếp</a>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button type="button" class="tab active" data-tab="foods">Món ăn</button>
+        <button type="button" class="tab" data-tab="categories">Danh mục</button>
+        <button type="button" class="tab" data-tab="stats">Thống kê</button>
+    </nav>
+
+    <p id="admin-error" class="error-text admin-error"></p>
+
+    <!-- Tab 1: món ăn -->
+    <section id="tab-foods" class="panel">
+        <div class="toolbar">
+            <input id="food-search" type="search" placeholder="Tìm món, gõ không dấu cũng được">
+            <select id="food-filter">
+                <option value="">Tất cả danh mục</option>
+            </select>
+            <button id="add-food" type="button" class="btn primary">+ Thêm món</button>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr><th>Món</th><th>Danh mục</th><th class="num">Giá</th><th>Còn bán</th><th></th></tr>
+            </thead>
+            <tbody id="food-rows"></tbody>
+        </table>
+    </section>
+
+    <!-- Tab 2: danh mục -->
+    <section id="tab-categories" class="panel hidden">
+        <form id="category-form" class="inline-form">
+            <input id="category-name" placeholder="Tên danh mục mới, ví dụ: Món chay" required>
+            <button type="submit" class="btn primary">Thêm danh mục</button>
+        </form>
+        <table class="data-table">
+            <thead>
+                <tr><th>Danh mục</th><th class="num">Số món</th><th></th></tr>
+            </thead>
+            <tbody id="category-rows"></tbody>
+        </table>
+    </section>
+
+    <!-- Tab 3: thống kê -->
+    <section id="tab-stats" class="panel hidden">
+        <div id="periods" class="periods">
+            <button type="button" class="btn ghost small" data-days="1">Hôm nay</button>
+            <button type="button" class="btn ghost small active" data-days="7">7 ngày</button>
+            <button type="button" class="btn ghost small" data-days="30">30 ngày</button>
+        </div>
+        <div class="stat-cards">
+            <div class="stat-card"><span>Doanh thu</span><strong id="stat-revenue">-</strong></div>
+            <div class="stat-card"><span>Đơn hoàn thành</span><strong id="stat-done">-</strong></div>
+            <div class="stat-card"><span>Đơn hủy / từ chối</span><strong id="stat-cancelled">-</strong></div>
+            <div class="stat-card"><span>Trung bình mỗi đơn</span><strong id="stat-average">-</strong></div>
+        </div>
+        <h3 id="chart-title" class="section-title">Doanh thu 7 ngày gần nhất</h3>
+        <div id="chart" class="chart"></div>
+        <h3 class="section-title">Món bán chạy</h3>
+        <ol id="top-foods" class="top-foods"></ol>
+    </section>
+
+    <!-- Hộp thêm / sửa món -->
+    <div id="food-dialog" class="overlay hidden">
+        <form id="food-form" class="dialog wide">
+            <h2 id="food-form-title">Thêm món</h2>
+            <label>Tên món <input id="food-name" required></label>
+            <label>Danh mục <select id="food-category"></select></label>
+            <label>Giá (đồng) <input id="food-price" inputmode="numeric" placeholder="Ví dụ 45000"></label>
+            <label>Mô tả <textarea id="food-description" rows="2"></textarea></label>
+            <label>Link ảnh <input id="food-image" placeholder="https://..."></label>
+            <img id="food-preview" class="preview hidden" alt="">
+            <label class="check"><input id="food-available" type="checkbox" checked> Còn bán</label>
+            <p id="food-form-error" class="dialog-message"></p>
+            <div class="dialog-actions">
+                <button id="food-cancel" type="button" class="btn ghost">Hủy</button>
+                <button type="submit" class="btn primary">Lưu</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="pin-dialog" class="overlay hidden">
+        <form id="pin-form" class="dialog">
+            <h2>Nhập mã PIN nhân viên</h2>
+            <p id="pin-message" class="dialog-message"></p>
+            <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Mã PIN" required>
+            <button type="submit" class="btn primary">Tiếp tục</button>
+        </form>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
