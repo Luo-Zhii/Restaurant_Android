@@ -1,11 +1,18 @@
-node_modules/
-dist/
-server/data/
-.env
-*.log
+# Server
+server/node_modules/
+server/.env
+
+# Android
 android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
 android/.idea/
+*.iml
 *.apk
+
+# File APK do build-apk tạo ra để điện thoại tải về
+server/public/download/
+
+# File hướng dẫn
+HUONGDAN.md

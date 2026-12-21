@@ -1,0 +1,37 @@
+{
+  // Menu Terminal > Run Task... (hoặc Ctrl+Shift+P > "Tasks: Run Task") để chạy các tác vụ dưới đây
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Server: chạy",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Server: tạo lại CSDL + dữ liệu mẫu",
+      "type": "shell",
+      "command": "npm run db:init",
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Server: kiểm tra toàn bộ API",
+      "type": "shell",
+      "command": "npm run test:api",
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: build APK cho điện thoại tải về",
+      "type": "shell",
+      "command": "./build-apk.sh",
+      "windows": { "command": ".\\build-apk.bat" },
+      "options": { "cwd": "${workspaceFolder}/android" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

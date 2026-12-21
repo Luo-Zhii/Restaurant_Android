@@ -1,0 +1,100 @@
+/* Trang quản lý quán. */
+
+/* Thanh tab */
+.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.tab {
+    border: none;
+    background: none;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+}
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+.panel { padding: 16px 24px 32px; max-width: 1000px; }
+.admin-error { padding: 0 24px; margin: 12px 0 0; min-height: 1em; }
+
+/* Thanh công cụ và bảng */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.toolbar input { flex: 1; min-width: 200px; }
+select, textarea {
+    font: inherit;
+    font-size: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+.data-table th, .data-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.data-table th { background: #faf8f5; color: var(--muted); font-size: 13px; font-weight: 600; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table .row-actions { text-align: right; white-space: nowrap; }
+.data-table tr.off td { color: var(--muted); }
+.food-name { font-weight: 600; }
+.food-desc { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+
+/* Hộp thêm / sửa món */
+.dialog.wide { width: min(480px, 92vw); max-height: 92vh; overflow-y: auto; }
+.dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.dialog label.check { flex-direction: row; align-items: center; gap: 8px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.preview { max-width: 160px; max-height: 120px; border-radius: 8px; object-fit: cover; }
+
+/* Thống kê */
+.periods { display: flex; gap: 8px; }
+.periods .active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+.stat-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.stat-card span { color: var(--muted); font-size: 13px; }
+.stat-card strong { font-size: 24px; }
+.section-title { margin: 20px 0 8px; font-size: 16px; }
+
+/* Biểu đồ cột: mỗi cột là một div cao theo phần trăm doanh thu */
+.chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 220px;
+    padding: 12px;
+    background: var(--surface);
+    border-radius: 12px;
+}
+.bar-wrap { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bar { width: 100%; max-width: 40px; background: var(--primary); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar-label { font-size: 11px; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+.top-foods { background: var(--surface); border-radius: 12px; padding: 12px 12px 12px 36px; margin: 0; }
+.top-foods li { padding: 6px 0; }
+.top-foods .meta { margin-left: 8px; }

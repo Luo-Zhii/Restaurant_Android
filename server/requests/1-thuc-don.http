@@ -1,0 +1,65 @@
+# Mở file này trong VS Code (cần extension REST Client), bấm "Send Request" phía trên mỗi yêu cầu.
+@host = http://localhost:3000
+@pin = 1234
+
+### Danh mục kèm số món
+GET {{host}}/api/categories
+
+### Tất cả món
+GET {{host}}/api/foods
+
+### Tìm không dấu: "bun bo" ra "Bún bò Huế"
+GET {{host}}/api/foods?keyword=bun%20bo
+
+### Lọc theo danh mục số 4 (Đồ uống)
+GET {{host}}/api/foods?categoryId=4
+
+### Kiểm tra mã QR của Bàn 5
+GET {{host}}/api/tables/verify?token=K8SY3Y
+
+### Mã sai -> 404
+GET {{host}}/api/tables/verify?token=XXXXXX
+
+### Kiểm tra mã PIN nhân viên
+POST {{host}}/api/staff/verify
+Content-Type: application/json
+
+{ "pin": "{{pin}}" }
+
+### Thêm món khi KHÔNG có PIN -> 401
+POST {{host}}/api/foods
+Content-Type: application/json
+
+{ "name": "Đậu hũ sốt cà", "categoryId": 2, "price": 40000 }
+
+### Thêm danh mục (có PIN) -> 201
+# @name newCategory
+POST {{host}}/api/categories
+Content-Type: application/json
+x-staff-pin: {{pin}}
+
+{ "name": "Món chay" }
+
+### Thêm món vào danh mục vừa tạo -> 201
+# @name newFood
+POST {{host}}/api/foods
+Content-Type: application/json
+x-staff-pin: {{pin}}
+
+{ "name": "Đậu hũ sốt cà", "categoryId": {{newCategory.response.body.id}}, "price": 40000, "description": "Đậu hũ non, sốt cà chua", "imageUrl": "", "isAvailable": true }
+
+### Xóa danh mục còn món -> 409
+DELETE {{host}}/api/categories/{{newCategory.response.body.id}}
+x-staff-pin: {{pin}}
+
+### Xóa món vừa thêm -> 204
+DELETE {{host}}/api/foods/{{newFood.response.body.id}}
+x-staff-pin: {{pin}}
+
+### Giờ xóa danh mục được rồi -> 204
+DELETE {{host}}/api/categories/{{newCategory.response.body.id}}
+x-staff-pin: {{pin}}
+
+### Danh sách bàn kèm ảnh QR (cần PIN)
+GET {{host}}/api/tables
+x-staff-pin: {{pin}}

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "redhat.java",
+    "redhat.vscode-xml",
+    "vscjava.vscode-gradle",
+    "humao.rest-client"
+  ]
+}
